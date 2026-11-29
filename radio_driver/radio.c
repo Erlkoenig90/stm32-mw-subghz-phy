@@ -848,6 +848,9 @@ static void RadioSetRxConfig( RadioModems_t modem, uint32_t bandwidth,
 #if (RADIO_SIGFOX_ENABLE == 1)
     uint8_t modReg;
 #endif
+    (void) bandwidthAfc;
+    (void) freqHopOn;
+    (void) hopPeriod;
     SubgRf.RxContinuous = rxContinuous;
     RFW_DeInit();
     if( rxContinuous == true )
@@ -1035,6 +1038,8 @@ static void RadioSetTxConfig( RadioModems_t modem, int8_t power, uint32_t fdev,
                               bool fixLen, bool crcOn, bool freqHopOn,
                               uint8_t hopPeriod, bool iqInverted, uint32_t timeout )
 {
+    (void) freqHopOn;
+    (void) hopPeriod;
     RFW_DeInit();
     switch( modem )
     {
@@ -1137,6 +1142,7 @@ static void RadioSetTxConfig( RadioModems_t modem, int8_t power, uint32_t fdev,
 
 static bool RadioCheckRfFrequency( uint32_t frequency )
 {
+    (void) frequency;
     return true;
 }
 
@@ -1185,6 +1191,8 @@ static uint32_t RadioGetGfskTimeOnAirNumerator( uint32_t datarate, uint8_t coder
                                                 uint16_t preambleLen, bool fixLen, uint8_t payloadLen,
                                                 bool crcOn )
 {
+    (void) datarate;
+    (void) coderate;
     return ( preambleLen << 3 ) +
            ( ( fixLen == false ) ? 8 : 0 ) + 24 +
            ( ( payloadLen + ( ( crcOn == true ) ? 2 : 0 ) ) << 3 );
@@ -1532,6 +1540,7 @@ static void RadioSetTxContinuousWave( uint32_t freq, int8_t power, uint16_t time
 
 static int16_t RadioRssi( RadioModems_t modem )
 {
+    (void) modem;
     return SUBGRF_GetRssiInst( );
 }
 
@@ -1598,11 +1607,13 @@ static uint32_t RadioGetWakeupTime( void )
 
 static void RadioOnTxTimeoutIrq( void *context )
 {
+    (void) context;
     RADIO_TX_TIMEOUT_PROCESS();
 }
 
 static void RadioOnRxTimeoutIrq( void *context )
 {
+    (void) context;
     RADIO_RX_TIMEOUT_PROCESS();
 }
 
@@ -1825,6 +1836,7 @@ static void RadioSetFSKConfig( int8_t power, uint32_t fdev,
                                   bool fixLen, bool crcOn, RADIO_FSK_DcFree_t dcWhitening, bool iqInverted, 
                                   uint32_t tx_timeout, bool rxContinuous, uint32_t symbTimeout )
 {
+  (void) iqInverted;
 #if (RADIO_GENERIC_CONFIG_ENABLE == 1)
 
   RFW_DeInit( );
