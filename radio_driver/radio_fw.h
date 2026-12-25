@@ -57,7 +57,7 @@ typedef struct
  * @param [in] TimeoutTimerEvent  Timer for Rx or Tx timeout event
  * @return 0 when no parameters error, -1 otherwise
  */
-int32_t RFW_Init( const ConfigGeneric_t *config, RadioEvents_t *RadioEvents, TimerEvent_t *TimeoutTimerEvent );
+int32_t RFW_Init( const ConfigGeneric_t *config, const RadioEvents_t *RadioEvents, TimerEvent_t *TimeoutTimerEvent );
 
 /*!
  * @brief Return whether the RFW module is enabled

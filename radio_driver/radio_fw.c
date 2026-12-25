@@ -43,7 +43,7 @@ typedef struct
     uint16_t WhiteSeed;                /* Init whitening seed, to set before running Radio_FwWhiteRun*/
     uint16_t LongPacketMaxRxLength;    /* Maximum expected amount of bytes in payload*/
     RadioModems_t Modem;
-    RadioEvents_t *RadioEvents;
+    const RadioEvents_t *RadioEvents;
 } RFwInit_t;
 
 typedef struct
@@ -471,7 +471,7 @@ int32_t RFW_ReceiveLongPacket( uint8_t boosted_mode, uint32_t timeout,
     return status;
 }
 
-int32_t RFW_Init( const ConfigGeneric_t *config, RadioEvents_t *RadioEvents, TimerEvent_t *TimeoutTimerEvent )
+int32_t RFW_Init( const ConfigGeneric_t *config, const RadioEvents_t *RadioEvents, TimerEvent_t *TimeoutTimerEvent )
 {
 #if (RFW_ENABLE == 1 )
     RADIO_FSK_PacketLengthModes_t HeaderType;

@@ -71,7 +71,7 @@ struct Radio_s
      *
      * \param [in] events Structure containing the driver callback functions
      */
-    void    ( *Init )( RadioEvents_t *events );
+    void    ( *Init )( const RadioEvents_t *events );
     /*!
      * Return current radio status
      *

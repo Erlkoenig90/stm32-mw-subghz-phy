@@ -144,7 +144,7 @@ typedef struct SubgRf_s
  *
  * \param [in] events Structure containing the driver callback functions
  */
-static void RadioInit( RadioEvents_t *events );
+static void RadioInit( const RadioEvents_t *events );
 
 /*!
  * Return current radio status
@@ -669,7 +669,7 @@ static uint8_t RadioBuffer[RADIO_BUF_SIZE];
 /*
  * Radio callbacks variable
  */
-static RadioEvents_t *RadioEvents;
+static const RadioEvents_t *RadioEvents;
 
 /*!
  * Radio hardware and global parameters
@@ -684,7 +684,7 @@ TimerEvent_t RxTimeoutTimer;
 
 /* Private  functions ---------------------------------------------------------*/
 
-static void RadioInit( RadioEvents_t *events )
+static void RadioInit( const RadioEvents_t *events )
 {
     RadioEvents = events;
 
